@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello World</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+            background: #E6FF00; /* neon yellow */
+            color: #0A0A0A;
+        }
+
+        /* Black slime dripping from the top of the page */
+        .slime {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 30vh;
+            transform-origin: top;
+            animation: ooze 6s ease-in-out infinite alternate;
+        }
+
+        /* Big, heavy, lowercase and slightly off-kilter */
+        h1 {
+            position: relative;
+            margin: 12vh 1rem 0;
+            font-family: Impact, "Arial Black", sans-serif;
+            font-size: clamp(4rem, 19vw, 17rem);
+            font-weight: 900;
+            line-height: 0.85;
+            text-transform: lowercase;
+            transform: rotate(-4deg);
+            text-shadow: 0.035em 0.035em 0 #2BFF00; /* slime green */
+        }
+
+        h1 span { display: block; }
+
+        @keyframes ooze {
+            from { transform: scaleY(0.8); }
+            to   { transform: scaleY(1.1); }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .slime { animation: none; }
+        }
+    </style>
+</head>
+<body>
+    <svg class="slime" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true">
+        <path fill="#0A0A0A" d="M0 0H1000V90C985 90 980 190 962 190S940 80 915 80S890 130 872 130S850 60 820 60S795 260 772 260S750 70 715 70S685 120 665 120S640 55 605 55S580 170 560 170S535 60 500 60S470 110 450 110S425 65 395 65S365 225 342 225S320 70 285 70S260 140 240 140S215 60 180 60S155 280 132 280S110 75 80 75S55 150 38 150S15 85 0 85Z"/>
+    </svg>
+    <h1><span>Hello</span> <span>World</span></h1>
+</body>
+</html>
